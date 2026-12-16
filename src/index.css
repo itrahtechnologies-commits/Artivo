@@ -4,11 +4,11 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --color-blush: #FFEFE0;
-  --color-peach: #E7B9A9;
-  --color-peach-hover: #DCAA99;
-  --color-ink: #555352;
-  --color-ink-muted: #7B7673;
-  --color-ink-subtle: #A7A29E;
+  --color-peach: #D9826C;
+  --color-peach-hover: #C46A54;
+  --color-ink: #36312E;
+  --color-ink-muted: #5C5551;
+  --color-ink-subtle: #7D746E;
 }
 
 @layer base {

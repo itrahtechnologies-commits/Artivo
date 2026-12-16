@@ -32,7 +32,7 @@ export function HeroSection({ lang, onLearnMore }: HeroSectionProps) {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-[#F3E4D7] to-[#E7B9A9]/40 flex items-center justify-center p-6 text-center text-sm text-[#7B7673]">
+                <div className="w-full h-full bg-gradient-to-br from-[#F3E4D7] to-[#D9826C]/40 flex items-center justify-center p-6 text-center text-sm text-[#5C5551]">
                   ARTIVO Studio
                 </div>
               )}
@@ -53,8 +53,8 @@ export function HeroSection({ lang, onLearnMore }: HeroSectionProps) {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-[#FFEFE0] to-[#E7B9A9]/50 flex items-center justify-center p-6 text-center text-sm text-[#555352]">
-                    ARTIVO — Home of Elite Talents
+                  <div className="w-full h-full bg-gradient-to-br from-[#FFEFE0] to-[#D9826C]/50 flex items-center justify-center p-6 text-center text-sm text-[#36312E]">
+                    ARTIVO Studio
                   </div>
                 )}
               </div>
@@ -65,7 +65,7 @@ export function HeroSection({ lang, onLearnMore }: HeroSectionProps) {
         {/* Right: Hero Headline, Scribble, Copy, CTA */}
         <div className="lg:col-span-6 lg:pl-6 max-w-[490px] mx-auto lg:mx-0">
           <h1
-            className="font-serif font-bold text-[#555352] text-[42px] sm:text-[52px] lg:text-[56px] leading-[1.08] tracking-[-0.015em]"
+            className="font-serif font-bold text-[#36312E] text-[42px] sm:text-[52px] lg:text-[56px] leading-[1.08] tracking-[-0.015em]"
             style={{ textWrap: 'balance' }}
           >
             {t.titleLine1}
@@ -74,10 +74,10 @@ export function HeroSection({ lang, onLearnMore }: HeroSectionProps) {
           </h1>
 
           <div className="mt-5 mb-6">
-            <ScribbleDivider color="#E7B9A9" className="w-[210px] h-[26px]" />
+            <ScribbleDivider color="#D9826C" className="w-[210px] h-[26px]" />
           </div>
 
-          <p className="text-[15px] sm:text-[15.5px] leading-[1.7] text-[#85807D] max-w-[435px]">
+          <p className="text-[15px] sm:text-[15.5px] leading-[1.7] text-[#5C5551] max-w-[435px]">
             {t.description}
           </p>
 
@@ -85,7 +85,7 @@ export function HeroSection({ lang, onLearnMore }: HeroSectionProps) {
             <button
               type="button"
               onClick={onLearnMore}
-              className="inline-flex items-center justify-center rounded-full bg-[#E7B9A9] hover:bg-[#DCAA99] active:scale-[0.98] text-white text-[13.5px] font-medium px-10 py-3.5 transition-all duration-200 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center rounded-full bg-[#D9826C] hover:bg-[#C46A54] active:scale-[0.98] text-white text-[13.5px] font-semibold px-10 py-3.5 transition-all duration-200 cursor-pointer whitespace-nowrap shadow-sm"
             >
               {t.cta}
             </button>

@@ -110,19 +110,19 @@ export function InteractiveModals({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#2E2A28]/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 bg-[#24201E]/55 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-[680px] max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-xl border border-[#EFE3D7] p-6 sm:p-8 text-[#555352]">
+      <div className="relative w-full max-w-[680px] max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-xl border border-[#E8D4C2] p-6 sm:p-8 text-[#36312E]">
         <button
           type="button"
           onClick={onClose}
           aria-label={m.close}
-          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#FFEFE0] hover:bg-[#E7B9A9] text-[#555352] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#FFE8D4] hover:bg-[#D9826C] text-[#36312E] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -133,9 +133,9 @@ export function InteractiveModals({
             <h3 className="font-serif font-bold text-[28px] leading-tight">
               {m.videoTitle}
             </h3>
-            <ScribbleDivider color="#E7B9A9" className="w-[160px] h-[20px] mt-1.5 mb-5" />
+            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-5" />
 
-            <div className="relative rounded-xl overflow-hidden bg-[#FFEFE0] border border-[#EBB8A6]">
+            <div className="relative rounded-xl overflow-hidden bg-[#FFEFE0] border border-[#D9826C]">
               <img
                 src="/assets/images/about-blob.jpg"
                 alt={m.videoTitle}
@@ -147,7 +147,7 @@ export function InteractiveModals({
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col justify-end p-5 text-white">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-[12px] text-[#FFEFE0] font-medium">
+                    <p className="text-[12px] text-[#FFE8D4] font-medium">
                       {m.videoChapters[videoChapter].title}
                     </p>
                     <p className="text-[14px] text-white/95 mt-0.5">
@@ -157,7 +157,7 @@ export function InteractiveModals({
                   <button
                     type="button"
                     onClick={() => setVideoPlaying((p) => !p)}
-                    className="w-11 h-11 rounded-full bg-[#E7B9A9] hover:bg-[#DCAA99] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                    className="w-11 h-11 rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
                     aria-label={videoPlaying ? 'Pause' : 'Play'}
                   >
                     {videoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 translate-x-0.5" />}
@@ -177,8 +177,8 @@ export function InteractiveModals({
                   }}
                   className={`text-left p-3 rounded-xl border text-[12.5px] transition-colors cursor-pointer ${
                     videoChapter === idx
-                      ? 'bg-[#FFEFE0] border-[#E7B9A9] text-[#555352] font-medium'
-                      : 'bg-white border-[#EFE6DD] text-[#7B7673] hover:bg-[#FFF8F2]'
+                      ? 'bg-[#FFE8D4] border-[#D9826C] text-[#36312E] font-medium'
+                      : 'bg-white border-[#E8D4C2] text-[#5C5551] hover:bg-[#FFF8F2]'
                   }`}
                 >
                   {chap.title}
@@ -196,10 +196,10 @@ export function InteractiveModals({
                 <h3 className="font-serif font-bold text-[28px] leading-tight">
                   {m.marketplaceTitle}
                 </h3>
-                <ScribbleDivider color="#E7B9A9" className="w-[160px] h-[20px] mt-1.5" />
+                <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5" />
               </div>
 
-              <div className="flex items-center gap-1 p-1 bg-[#FFEFE0] rounded-lg border border-[#EBB8A6]">
+              <div className="flex items-center gap-1 p-1 bg-[#FFE8D4] rounded-lg border border-[#D9826C]">
                 {(['TZS', 'KES', 'USD'] as Currency[]).map((cur) => (
                   <button
                     key={cur}
@@ -207,8 +207,8 @@ export function InteractiveModals({
                     onClick={() => setCurrency(cur)}
                     className={`px-2.5 py-1 text-[12px] font-semibold rounded-md transition-colors cursor-pointer ${
                       currency === cur
-                        ? 'bg-white text-[#555352] shadow-sm'
-                        : 'text-[#7B7673] hover:text-[#555352]'
+                        ? 'bg-white text-[#36312E] shadow-sm'
+                        : 'text-[#5C5551] hover:text-[#36312E]'
                     }`}
                   >
                     {cur}
@@ -227,20 +227,20 @@ export function InteractiveModals({
                     onClick={() => setSelectedArtwork(art.id)}
                     className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#FFEFE0]/80 border-[#E7B9A9]'
-                        : 'bg-white border-[#EFE6DD] hover:border-[#E7B9A9]/60'
+                        ? 'bg-[#FFE8D4]/85 border-[#D9826C]'
+                        : 'bg-white border-[#E8D4C2] hover:border-[#D9826C]/70'
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-4">
-                      <h4 className="font-serif font-bold text-[17px] text-[#555352]">
+                      <h4 className="font-serif font-bold text-[17px] text-[#36312E]">
                         {art.title}
                       </h4>
-                      <span className="font-sans font-semibold text-[14px] text-[#B87C38] tabular-nums shrink-0">
+                      <span className="font-sans font-semibold text-[14px] text-[#B26418] tabular-nums shrink-0">
                         {formatPrice(art.usdPrice, currency)}
                       </span>
                     </div>
-                    <p className="text-[12.5px] text-[#85807D] mt-1">{art.artist}</p>
-                    <p className="text-[13.5px] text-[#6F6B68] leading-relaxed mt-2">
+                    <p className="text-[12.5px] text-[#7D746E] mt-1">{art.artist}</p>
+                    <p className="text-[13.5px] text-[#5C5551] leading-relaxed mt-2">
                       {art.description}
                     </p>
                   </button>
@@ -249,20 +249,20 @@ export function InteractiveModals({
             </div>
 
             {orderSubmitted ? (
-              <div className="rounded-xl bg-[#FFEFE0] border border-[#E7B9A9] p-5 flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#B87C38] shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-[#FFE8D4] border border-[#D9826C] p-5 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#B26418] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[14.5px] text-[#555352]">
+                  <p className="font-semibold text-[14.5px] text-[#36312E]">
                     {m.orderSuccessTitle}
                   </p>
-                  <p className="text-[13px] text-[#7B7673] mt-1">
+                  <p className="text-[13px] text-[#5C5551] mt-1">
                     {m.orderSuccessDesc.replace('{name}', orderName).replace('{email}', orderEmail)}
                   </p>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleOrderSubmit} className="space-y-3 pt-2 border-t border-[#F2E6DA]">
-                <p className="text-[13.5px] font-semibold text-[#555352]">
+              <form onSubmit={handleOrderSubmit} className="space-y-3 pt-2 border-t border-[#E8D4C2]">
+                <p className="text-[13.5px] font-semibold text-[#36312E]">
                   {m.orderHeading}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -271,22 +271,22 @@ export function InteractiveModals({
                     placeholder={m.orderNamePlaceholder}
                     value={orderName}
                     onChange={(e) => setOrderName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5D7C9] text-[13.5px] focus:outline-none focus:border-[#E7B9A9]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#D9C0AC] text-[13.5px] focus:outline-none focus:border-[#D9826C]"
                   />
                   <input
                     type="email"
                     placeholder={m.orderEmailPlaceholder}
                     value={orderEmail}
                     onChange={(e) => setOrderEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5D7C9] text-[13.5px] focus:outline-none focus:border-[#E7B9A9]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#D9C0AC] text-[13.5px] focus:outline-none focus:border-[#D9826C]"
                   />
                 </div>
                 {orderError && (
-                  <p className="text-[12.5px] text-[#B4533C]">{orderError}</p>
+                  <p className="text-[12.5px] text-[#C91E3E]">{orderError}</p>
                 )}
                 <button
                   type="submit"
-                  className="rounded-full bg-[#E7B9A9] hover:bg-[#DCAA99] text-white text-[13.5px] font-medium px-8 py-2.5 transition-colors cursor-pointer"
+                  className="rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white text-[13.5px] font-medium px-8 py-2.5 transition-colors cursor-pointer"
                 >
                   {m.orderSubmit}
                 </button>
@@ -301,23 +301,23 @@ export function InteractiveModals({
             <h3 className="font-serif font-bold text-[28px] leading-tight">
               {m.usersTitle}
             </h3>
-            <ScribbleDivider color="#E7B9A9" className="w-[160px] h-[20px] mt-1.5 mb-6" />
+            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-6" />
 
             <div className="space-y-4">
               {m.usersList.map((item) => (
                 <div
                   key={item.name}
-                  className="p-5 rounded-xl bg-[#FFEFE0]/65 border border-[#F2DFCE]"
+                  className="p-5 rounded-xl bg-[#FFE8D4]/70 border border-[#E8CBB4]"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="font-serif font-bold text-[18px] text-[#555352]">
+                    <h4 className="font-serif font-bold text-[18px] text-[#36312E]">
                       {item.name}
                     </h4>
-                    <span className="text-[12px] text-[#B87C38] font-medium">
+                    <span className="text-[12px] text-[#B26418] font-medium">
                       {item.role}
                     </span>
                   </div>
-                  <p className="text-[14px] leading-relaxed text-[#6F6B68] mt-2">
+                  <p className="text-[14px] leading-relaxed text-[#5C5551] mt-2">
                     {item.summary}
                   </p>
                 </div>
@@ -332,22 +332,22 @@ export function InteractiveModals({
             <h3 className="font-serif font-bold text-[28px] leading-tight">
               {m.roadmapTitle}
             </h3>
-            <ScribbleDivider color="#E7B9A9" className="w-[160px] h-[20px] mt-1.5 mb-5" />
+            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-5" />
 
-            <div className="divide-y divide-[#F2E6DA] mb-6">
+            <div className="divide-y divide-[#E8D4C2] mb-6">
               {m.phases.map((item) => (
                 <div key={item.phase} className="py-3 first:pt-0">
-                  <p className="text-[12px] text-[#B87C38] font-semibold">{item.phase}</p>
-                  <p className="text-[14px] text-[#555352] mt-0.5">{item.title}</p>
+                  <p className="text-[12px] text-[#B26418] font-semibold">{item.phase}</p>
+                  <p className="text-[14px] text-[#36312E] mt-0.5">{item.title}</p>
                 </div>
               ))}
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FFEFE0]/70 border border-[#F2DFCE]">
-              <h4 className="font-serif font-bold text-[17px] text-[#555352] mb-2">
+            <div className="p-4 rounded-xl bg-[#FFE8D4]/75 border border-[#E8CBB4]">
+              <h4 className="font-serif font-bold text-[17px] text-[#36312E] mb-2">
                 {m.securityHeading}
               </h4>
-              <ul className="space-y-1.5 text-[13px] text-[#6F6B68] list-disc pl-5">
+              <ul className="space-y-1.5 text-[13px] text-[#5C5551] list-disc pl-5">
                 {m.securityItems.map((sec) => (
                   <li key={sec}>{sec}</li>
                 ))}
@@ -362,18 +362,18 @@ export function InteractiveModals({
             <h3 className="font-serif font-bold text-[28px] leading-tight">
               {m.objectivesTitle}
             </h3>
-            <ScribbleDivider color="#E7B9A9" className="w-[160px] h-[20px] mt-1.5 mb-6" />
+            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-6" />
 
             <div className="space-y-3">
               {m.objectives.map((obj) => (
                 <div
                   key={obj.title}
-                  className="p-4 rounded-xl border border-[#EFE3D7] bg-[#FFFBF7]"
+                  className="p-4 rounded-xl border border-[#E8D4C2] bg-[#FFF8F1]"
                 >
-                  <h4 className="font-serif font-bold text-[17px] text-[#555352]">
+                  <h4 className="font-serif font-bold text-[17px] text-[#36312E]">
                     {obj.title}
                   </h4>
-                  <p className="text-[13.5px] text-[#7B7673] mt-1">{obj.detail}</p>
+                  <p className="text-[13.5px] text-[#5C5551] mt-1">{obj.detail}</p>
                 </div>
               ))}
             </div>
@@ -386,45 +386,45 @@ export function InteractiveModals({
             <h3 className="font-serif font-bold text-[28px] leading-tight">
               {m.contactsTitle}
             </h3>
-            <ScribbleDivider color="#E7B9A9" className="w-[160px] h-[20px] mt-1.5 mb-5" />
+            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-5" />
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-[13px]">
-              <div className="p-3.5 rounded-xl bg-[#FFEFE0]/70">
-                <div className="flex items-center gap-1.5 font-semibold text-[#555352]">
-                  <MapPin className="w-3.5 h-3.5 text-[#B87C38]" />
+              <div className="p-3.5 rounded-xl bg-[#FFE8D4]/75 border border-[#E8D4C2]">
+                <div className="flex items-center gap-1.5 font-semibold text-[#36312E]">
+                  <MapPin className="w-3.5 h-3.5 text-[#B26418]" />
                   <span>{m.contactRegionLabel}</span>
                 </div>
-                <p className="text-[#7B7673] mt-1">{m.contactRegionVal}</p>
+                <p className="text-[#5C5551] mt-1">{m.contactRegionVal}</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#FFEFE0]/70">
-                <div className="flex items-center gap-1.5 font-semibold text-[#555352]">
-                  <Mail className="w-3.5 h-3.5 text-[#B87C38]" />
+              <div className="p-3.5 rounded-xl bg-[#FFE8D4]/75 border border-[#E8D4C2]">
+                <div className="flex items-center gap-1.5 font-semibold text-[#36312E]">
+                  <Mail className="w-3.5 h-3.5 text-[#B26418]" />
                   <span>{m.contactEmailLabel}</span>
                 </div>
                 <a
                   href={`mailto:${t.email}`}
-                  className="text-[#7B7673] hover:text-[#555352] mt-1 block truncate"
+                  className="text-[#5C5551] hover:text-[#36312E] mt-1 block truncate"
                 >
                   {t.email}
                 </a>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#FFEFE0]/70">
-                <div className="flex items-center gap-1.5 font-semibold text-[#555352]">
-                  <Clock className="w-3.5 h-3.5 text-[#B87C38]" />
+              <div className="p-3.5 rounded-xl bg-[#FFE8D4]/75 border border-[#E8D4C2]">
+                <div className="flex items-center gap-1.5 font-semibold text-[#36312E]">
+                  <Clock className="w-3.5 h-3.5 text-[#B26418]" />
                   <span>{m.contactVersionLabel}</span>
                 </div>
-                <p className="text-[#7B7673] mt-1">{m.contactVersionVal}</p>
+                <p className="text-[#5C5551] mt-1">{m.contactVersionVal}</p>
               </div>
             </div>
 
             {contactSubmitted ? (
-              <div className="rounded-xl bg-[#FFEFE0] border border-[#E7B9A9] p-5 flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#B87C38] shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-[#FFE8D4] border border-[#D9826C] p-5 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#B26418] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[14.5px] text-[#555352]">
+                  <p className="font-semibold text-[14.5px] text-[#36312E]">
                     {m.contactSuccessTitle.replace('{name}', contactName)}
                   </p>
-                  <p className="text-[13px] text-[#7B7673] mt-1">
+                  <p className="text-[13px] text-[#5C5551] mt-1">
                     {m.contactSuccessDesc.replace('{email}', contactEmail)}
                   </p>
                 </div>
@@ -437,14 +437,14 @@ export function InteractiveModals({
                     placeholder={m.contactNamePlaceholder}
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5D7C9] text-[13.5px] focus:outline-none focus:border-[#E7B9A9]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#D9C0AC] text-[13.5px] focus:outline-none focus:border-[#D9826C]"
                   />
                   <input
                     type="email"
                     placeholder={m.contactEmailPlaceholder}
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5D7C9] text-[13.5px] focus:outline-none focus:border-[#E7B9A9]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#D9C0AC] text-[13.5px] focus:outline-none focus:border-[#D9826C]"
                   />
                 </div>
                 <textarea
@@ -452,14 +452,14 @@ export function InteractiveModals({
                   placeholder={m.contactMsgPlaceholder}
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5D7C9] text-[13.5px] focus:outline-none focus:border-[#E7B9A9]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#D9C0AC] text-[13.5px] focus:outline-none focus:border-[#D9826C]"
                 />
                 {contactError && (
-                  <p className="text-[12.5px] text-[#B4533C]">{contactError}</p>
+                  <p className="text-[12.5px] text-[#C91E3E]">{contactError}</p>
                 )}
                 <button
                   type="submit"
-                  className="rounded-full bg-[#E7B9A9] hover:bg-[#DCAA99] text-white text-[13.5px] font-medium px-8 py-2.5 transition-colors cursor-pointer"
+                  className="rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white text-[13.5px] font-medium px-8 py-2.5 transition-colors cursor-pointer"
                 >
                   {m.contactSubmit}
                 </button>
@@ -471,23 +471,23 @@ export function InteractiveModals({
         {/* CARD DETAIL MODAL (TZS / ODA) */}
         {isCardModal && cardDetail && (
           <div>
-            <p className="text-[12px] text-[#B87C38] font-medium">
+            <p className="text-[12px] text-[#B26418] font-medium">
               {m.moduleKicker} &middot; {cardDetail.city}
             </p>
             <h3 className="font-serif font-bold text-[28px] leading-tight mt-1">
               {cardDetail.name}
             </h3>
-            <ScribbleDivider color="#E7B9A9" className="w-[160px] h-[20px] mt-1.5 mb-5" />
+            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-5" />
 
-            <p className="text-[13px] font-semibold text-[#555352]">{cardDetail.role}</p>
-            <p className="text-[14.5px] leading-relaxed text-[#7B7673] mt-2 mb-5">
+            <p className="text-[13px] font-semibold text-[#36312E]">{cardDetail.role}</p>
+            <p className="text-[14.5px] leading-relaxed text-[#5C5551] mt-2 mb-5">
               {cardDetail.summary}
             </p>
 
             <button
               type="button"
               onClick={() => onSwitchModal('courses')}
-              className="rounded-full bg-[#E7B9A9] hover:bg-[#DCAA99] text-white text-[13.5px] font-medium px-7 py-2.5 transition-colors cursor-pointer"
+              className="rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white text-[13.5px] font-medium px-7 py-2.5 transition-colors cursor-pointer"
             >
               {m.socialCopy.marketBtn}
             </button>
@@ -504,9 +504,9 @@ export function InteractiveModals({
               {activeModal === 'social-pinterest' && m.socialCopy.pinterestTitle}
               {activeModal === 'social-youtube' && m.socialCopy.youtubeTitle}
             </h3>
-            <ScribbleDivider color="#E7B9A9" className="w-[150px] h-[20px] mt-1.5 mb-5" />
+            <ScribbleDivider color="#D9826C" className="w-[150px] h-[20px] mt-1.5 mb-5" />
 
-            <p className="text-[14.5px] leading-relaxed text-[#7B7673] mb-5">
+            <p className="text-[14.5px] leading-relaxed text-[#5C5551] mb-5">
               {activeModal === 'social-instagram' && m.socialCopy.instagramDesc}
               {activeModal === 'social-pinterest' && m.socialCopy.pinterestDesc}
               {activeModal === 'social-youtube' && m.socialCopy.youtubeDesc}
@@ -516,14 +516,14 @@ export function InteractiveModals({
               <button
                 type="button"
                 onClick={() => onSwitchModal('video')}
-                className="rounded-full bg-[#E7B9A9] hover:bg-[#DCAA99] text-white text-[13.5px] font-medium px-7 py-2.5 transition-colors cursor-pointer"
+                className="rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white text-[13.5px] font-medium px-7 py-2.5 transition-colors cursor-pointer"
               >
                 {m.socialCopy.watchBtn}
               </button>
               <button
                 type="button"
                 onClick={() => onSwitchModal('courses')}
-                className="rounded-full border border-[#E7B9A9] text-[#555352] hover:bg-[#FFEFE0] text-[13.5px] font-medium px-7 py-2.5 transition-colors cursor-pointer"
+                className="rounded-full border border-[#D9826C] text-[#36312E] hover:bg-[#FFE8D4] text-[13.5px] font-medium px-7 py-2.5 transition-colors cursor-pointer"
               >
                 {m.socialCopy.marketBtn}
               </button>

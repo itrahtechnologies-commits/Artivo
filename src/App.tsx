@@ -10,7 +10,7 @@ import { OrderCartPage } from './components/OrderCartPage';
 import { Lang } from './i18n/translations';
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('sw');
+  const [lang, setLang] = useState<Lang>('en');
   const [page, setPage] = useState<'home' | 'shop'>('home');
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
 
@@ -53,7 +53,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#555352]">
+    <div className="min-h-screen flex flex-col bg-white text-[#36312E]">
       <Header
         lang={lang}
         currentPage={page}
