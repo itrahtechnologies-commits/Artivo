@@ -1,0 +1,6 @@
+{
+  "name": "Lettering & Calligraphy — NY-Based School",
+  "description": "A New York-based school of calligraphy and lettering for children and adults.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
