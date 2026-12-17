@@ -11,9 +11,11 @@ export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export const ADMIN_EMAIL = 'itrahtechnologies@gmail.com';
+export const ADMIN_PASSWORD_ACCOUNT = 'admin@artivo.com';
 
 export function isAdminUser(user: User | null | undefined): boolean {
   if (!user) return false;
+  if (user.email === ADMIN_PASSWORD_ACCOUNT) return true;
   return user.email === ADMIN_EMAIL && user.emailVerified === true;
 }
 

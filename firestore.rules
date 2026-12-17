@@ -28,9 +28,10 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'itrahtechnologies@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'itrahtechnologies@gmail.com') ||
+        (request.auth.token.email == 'admin@artivo.com' && request.auth.token.firebase.sign_in_provider == 'password') ||
+        (request.auth.token.email_verified == true && exists(/databases/$(database)/documents/admins/$(request.auth.uid)))
       );
     }
 
@@ -162,21 +163,18 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
-      allow update: if isVerifiedUser()
+      allow update: if isAdmin()
         && isValidId(artworkId)
         && isValidArtwork(incoming())
         && incoming().ownerId == existing().ownerId
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && (
-          isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote', 'updatedAt'])
-        );
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote', 'updatedAt']);
 
-      allow delete: if isVerifiedUser()
-        && isValidId(artworkId)
+      allow delete: if isValidId(artworkId)
         && (
           isAdmin() ||
-          (existing().ownerId == request.auth.uid && existing().status == 'pending')
+          (isVerifiedUser() && existing().ownerId == request.auth.uid && existing().status == 'pending')
         );
     }
 
@@ -276,9 +274,8 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
-      allow update: if isVerifiedUser()
+      allow update: if isAdmin()
         && isValidId(orderId)
-        && isAdmin()
         && isValidOrder(incoming())
         && incoming().buyerId == existing().buyerId
         && incoming().createdAt == existing().createdAt
