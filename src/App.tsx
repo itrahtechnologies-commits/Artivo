@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { onAuthStateChanged, User } from 'firebase/auth';
+import { onIdTokenChanged, User } from 'firebase/auth';
 import { Header, ActiveModal } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { HeroToAboutWave, BottomWhiteWave } from './components/Ornaments';
@@ -21,7 +21,7 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onIdTokenChanged(auth, (currentUser) => {
       setUser(currentUser);
       setAuthReady(true);
     });

@@ -5,16 +5,25 @@ import {
   Clock,
   AlertCircle,
   Trash2,
-  ShieldCheck,
-  LogIn,
+  Lock,
+  Eye,
+  EyeOff,
   LogOut,
   PackageCheck,
   RotateCcw,
+  MailCheck,
+  KeyRound,
 } from 'lucide-react';
-import { signInWithPopup, signOut, User } from 'firebase/auth';
+import {
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signOut,
+  User,
+} from 'firebase/auth';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
 import { HeroToAboutWave, BottomWhiteWave, ScribbleDivider } from './Ornaments';
-import { ADMIN_EMAIL, auth, googleProvider, isAdminUser } from '../lib/firebase';
+import { ADMIN_EMAIL, auth, isAdminUser } from '../lib/firebase';
 import {
   ArtworkRecord,
   ArtworkStatus,
@@ -43,14 +52,28 @@ export function AdminPage({
   onNavigateShop,
 }: AdminPageProps) {
   const a = TRANSLATIONS[lang].admin;
-  const adminAuthorized = isAdminUser(user);
+
+  const [refreshTick, setRefreshTick] = useState(0);
+  const currentUser = auth.currentUser ?? user;
+  const isAdminEmailPendingVerification =
+    Boolean(currentUser) &&
+    currentUser?.email === ADMIN_EMAIL &&
+    currentUser?.emailVerified === false;
+  const adminAuthorized = isAdminUser(currentUser);
 
   const [tab, setTab] = useState<AdminTab>('pending');
   const [artworks, setArtworks] = useState<ArtworkRecord[]>([]);
   const [orders, setOrders] = useState<OrderFirestoreRecord[]>([]);
   const [notesById, setNotesById] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  // Password-only Admin Sign-In State
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [authNotice, setAuthNotice] = useState('');
+  const [verifySent, setVerifySent] = useState(false);
 
   useEffect(() => {
     if (!authReady || !adminAuthorized) {
@@ -72,26 +95,84 @@ export function AdminPage({
       unsubArtworks();
       unsubOrders();
     };
-  }, [authReady, adminAuthorized]);
+  }, [authReady, adminAuthorized, refreshTick]);
 
-  const handleSignIn = async () => {
+  const handlePasswordSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError('');
+    setAuthNotice('');
+
+    if (!password.trim()) {
+      setAuthError(a.errPasswordRequired);
+      return;
+    }
+
     setAuthLoading(true);
     try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (err) {
-      console.error('Admin sign-in failed:', err);
+      const cred = await signInWithEmailAndPassword(auth, ADMIN_EMAIL, password);
+      await cred.user.getIdToken(true);
+      setPassword('');
+      setRefreshTick((v) => v + 1);
+    } catch (err: unknown) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: string }).code || '')
+          : '';
+      if (code === 'auth/operation-not-allowed') {
+        setAuthError(a.errProviderDisabled.replace('{email}', ADMIN_EMAIL));
+      } else if (code === 'auth/too-many-requests') {
+        setAuthError(a.errTooManyRequests);
+      } else {
+        setAuthError(a.errWrongPassword.replace('{email}', ADMIN_EMAIL));
+      }
     } finally {
       setAuthLoading(false);
     }
   };
 
-  const handleSwitchAccount = async () => {
+  const handleSendPasswordReset = async () => {
+    setAuthError('');
+    setAuthNotice('');
     setAuthLoading(true);
     try {
-      await signOut(auth);
-      await signInWithPopup(auth, googleProvider);
-    } catch (err) {
-      console.error('Account switch failed:', err);
+      await sendPasswordResetEmail(auth, ADMIN_EMAIL);
+      setAuthNotice(a.resetPassSent.replace('{email}', ADMIN_EMAIL));
+    } catch (err: unknown) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: string }).code || '')
+          : '';
+      if (code === 'auth/operation-not-allowed') {
+        setAuthError(a.errProviderDisabled.replace('{email}', ADMIN_EMAIL));
+      } else {
+        setAuthError(a.errWrongPassword.replace('{email}', ADMIN_EMAIL));
+      }
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleSendVerification = async () => {
+    if (!auth.currentUser) return;
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      await sendEmailVerification(auth.currentUser);
+      setVerifySent(true);
+    } catch {
+      setAuthError(a.errTooManyRequests);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleCheckVerification = async () => {
+    if (!auth.currentUser) return;
+    setAuthLoading(true);
+    try {
+      await auth.currentUser.reload();
+      await auth.currentUser.getIdToken(true);
+      setRefreshTick((v) => v + 1);
     } finally {
       setAuthLoading(false);
     }
@@ -149,11 +230,11 @@ export function AdminPage({
               <span>{a.backShop}</span>
             </button>
 
-            {user && (
+            {adminAuthorized && currentUser && (
               <div className="flex items-center gap-3">
                 <span className="text-[12.5px] text-[#5C5551] hidden sm:inline">
                   {a.signedInBadge}{' '}
-                  <strong className="text-[#36312E]">{user.email}</strong>
+                  <strong className="text-[#36312E]">{currentUser.email}</strong>
                 </span>
                 <button
                   type="button"
@@ -216,55 +297,131 @@ export function AdminPage({
       {/* Warm Blush Admin Workspace Band */}
       <section className="w-full bg-[#FFEFE0] pt-10 pb-16 lg:pt-12 lg:pb-20">
         <div className="max-w-[1160px] mx-auto px-6 lg:px-10">
-          {!user ? (
+          {isAdminEmailPendingVerification ? (
             <div className="max-w-[540px] mx-auto bg-white rounded-2xl border border-[#D9826C]/70 p-8 text-center shadow-lg">
               <div className="w-12 h-12 rounded-full bg-[#FFE8D4] text-[#B26418] flex items-center justify-center mx-auto mb-4">
-                <ShieldCheck className="w-6 h-6" />
+                <MailCheck className="w-6 h-6" />
               </div>
               <h2 className="font-serif font-bold text-[26px] text-[#36312E]">
-                {a.signInTitle}
+                {a.verifyTitle}
               </h2>
               <p className="text-[14px] text-[#5C5551] mt-2 leading-relaxed">
-                {a.signInDesc}
+                {a.verifyDesc.replace('{email}', ADMIN_EMAIL)}
               </p>
-              <button
-                type="button"
-                onClick={handleSignIn}
-                disabled={authLoading}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#D9826C] hover:bg-[#C46A54] disabled:opacity-60 text-white text-[13.5px] font-semibold px-7 py-3 transition-colors cursor-pointer"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>{a.signInBtn}</span>
-              </button>
-            </div>
-          ) : !adminAuthorized ? (
-            <div className="max-w-[560px] mx-auto bg-white rounded-2xl border border-[#D9826C]/70 p-8 text-center shadow-lg">
-              <div className="w-12 h-12 rounded-full bg-[#FCE8EC] text-[#C91E3E] flex items-center justify-center mx-auto mb-4">
-                <AlertCircle className="w-6 h-6" />
-              </div>
-              <h2 className="font-serif font-bold text-[26px] text-[#36312E]">
-                {a.accessDeniedTitle}
-              </h2>
-              <p className="text-[14px] text-[#5C5551] mt-2 leading-relaxed">
-                {a.accessDeniedDesc
-                  .replace('{email}', user.email || '')
-                  .replace('{adminEmail}', ADMIN_EMAIL)}
-              </p>
+
+              {verifySent && (
+                <p className="mt-4 rounded-xl bg-[#E5F4EB] border border-[#2E6B47]/30 px-4 py-2.5 text-[12.5px] text-[#2E6B47]">
+                  {a.verifySentNote.replace('{email}', ADMIN_EMAIL)}
+                </p>
+              )}
+
+              {authError && (
+                <p className="mt-3 text-[12.5px] text-[#C91E3E]">{authError}</p>
+              )}
+
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
-                  onClick={handleSwitchAccount}
+                  onClick={handleSendVerification}
                   disabled={authLoading}
-                  className="rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white text-[13px] font-semibold px-6 py-2.5 transition-colors cursor-pointer"
+                  className="rounded-full bg-[#D9826C] hover:bg-[#C46A54] disabled:opacity-60 text-white text-[13px] font-semibold px-6 py-2.5 transition-colors cursor-pointer"
                 >
-                  {a.switchAccountBtn}
+                  {a.sendVerifyBtn}
                 </button>
                 <button
                   type="button"
-                  onClick={onNavigateShop}
+                  onClick={handleCheckVerification}
+                  disabled={authLoading}
                   className="rounded-full border border-[#D9826C] text-[#36312E] hover:bg-[#FFE8D4] text-[13px] font-semibold px-6 py-2.5 transition-colors cursor-pointer"
                 >
-                  {a.backShop}
+                  {a.checkVerifyBtn}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => signOut(auth)}
+                  className="rounded-full text-[#7D746E] hover:text-[#36312E] text-[12.5px] font-semibold px-4 py-2.5 cursor-pointer"
+                >
+                  {a.signOutBtn}
+                </button>
+              </div>
+            </div>
+          ) : !adminAuthorized ? (
+            <div className="max-w-[480px] mx-auto bg-white rounded-2xl border border-[#D9826C]/70 p-8 shadow-lg">
+              <div className="w-12 h-12 rounded-full bg-[#FFE8D4] text-[#B26418] flex items-center justify-center mx-auto mb-4">
+                <Lock className="w-6 h-6" />
+              </div>
+              <h2 className="font-serif font-bold text-[26px] text-[#36312E] text-center">
+                {a.signInTitle}
+              </h2>
+              <p className="text-[14px] text-[#5C5551] mt-2 leading-relaxed text-center">
+                {a.signInDesc}
+              </p>
+
+              {currentUser && currentUser.email && currentUser.email !== ADMIN_EMAIL && (
+                <p className="mt-4 rounded-xl bg-[#FFE8D4]/75 border border-[#E8CBB4] px-3.5 py-2 text-[12px] text-[#5C5551] text-center">
+                  {a.currentUserNote.replace('{email}', currentUser.email)}
+                </p>
+              )}
+
+              <form onSubmit={handlePasswordSignIn} className="mt-6 space-y-4">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#5C5551] mb-1.5">
+                    {a.passwordLabel}
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={a.passwordPlaceholder}
+                      autoComplete="current-password"
+                      className="w-full pl-4 pr-11 py-3 rounded-xl border border-[#D9C0AC] text-[14px] text-[#36312E] focus:outline-none focus:border-[#D9826C]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      aria-label={showPassword ? a.hidePasswordAria : a.showPasswordAria}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#7D746E] hover:text-[#36312E] cursor-pointer"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {authError && (
+                  <p className="rounded-xl bg-[#FCE8EC] border border-[#C91E3E]/25 px-3.5 py-2.5 text-[12.5px] text-[#C91E3E]">
+                    {authError}
+                  </p>
+                )}
+
+                {authNotice && (
+                  <p className="rounded-xl bg-[#E5F4EB] border border-[#2E6B47]/25 px-3.5 py-2.5 text-[12.5px] text-[#2E6B47]">
+                    {authNotice}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={authLoading}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#D9826C] hover:bg-[#C46A54] disabled:opacity-60 text-white text-[14px] font-semibold px-7 py-3 transition-colors cursor-pointer"
+                >
+                  <KeyRound className="w-4 h-4" />
+                  <span>{authLoading ? a.signingInBtn : a.signInBtn}</span>
+                </button>
+              </form>
+
+              <div className="mt-5 pt-4 border-t border-[#E8D4C2] text-center">
+                <button
+                  type="button"
+                  onClick={handleSendPasswordReset}
+                  disabled={authLoading}
+                  className="text-[12px] font-medium text-[#B26418] hover:text-[#36312E] underline underline-offset-4 cursor-pointer"
+                >
+                  {a.resetPassBtn}
                 </button>
               </div>
             </div>
