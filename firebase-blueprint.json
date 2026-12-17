@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "Artwork": {
+      "title": "Artwork",
+      "description": "An artwork listing posted by an artist on ARTIVO awaiting admin approval or published to customers.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Artwork title displayed in the gallery."
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Artist name and studio city."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Homemade", "Watercolour", "Abstract"],
+          "description": "Marketplace filter category."
+        },
+        "priceUsd": {
+          "type": "number",
+          "description": "Base price in USD."
+        },
+        "compareAtUsd": {
+          "type": "number",
+          "description": "Original comparison price in USD."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 350000,
+          "pattern": "^(/assets/images/[a-zA-Z0-9._\\-]+|https://.+|data:image/(jpeg|jpg|png|webp);base64,.+)$",
+          "description": "Uploaded device image (compressed data URI), studio asset path, or HTTPS image URL."
+        },
+        "whatsappUrl": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^(|https://wa\\.me/[0-9]{7,15})$",
+          "description": "Optional WhatsApp wa.me contact link for the artist who posted the artwork."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Medium, framing, and provenance notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Moderation state controlled by ARTIVO Admin."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the creator who submitted the artwork."
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name of the submitting user."
+        },
+        "reviewNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional moderation note added by the admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "artist",
+        "category",
+        "priceUsd",
+        "compareAtUsd",
+        "imageUrl",
+        "whatsappUrl",
+        "description",
+        "status",
+        "ownerId",
+        "ownerName",
+        "reviewNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct messaging conversation between a customer and the artist who posted an artwork.",
+      "type": "object",
+      "properties": {
+        "artworkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "artworkTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "artworkImageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 350000
+        },
+        "artistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "artistName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "artistWhatsappUrl": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "artworkId",
+        "artworkTitle",
+        "artworkImageUrl",
+        "artistId",
+        "artistName",
+        "artistWhatsappUrl",
+        "buyerId",
+        "buyerName",
+        "lastMessage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single real-time message inside a customer-to-poster chat thread.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["buyer", "artist"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer artwork purchase order with delivery details.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "deliveryAddress": { "type": "string", "minLength": 2, "maxLength": 250 },
+        "currency": { "type": "string", "enum": ["USD", "TZS", "KES"] },
+        "totalText": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "itemsSummary": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipped"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode",
+        "buyerId",
+        "customerName",
+        "customerEmail",
+        "deliveryAddress",
+        "currency",
+        "totalText",
+        "itemsSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Admin role assignment document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/artworks/{artworkId}": {
+      "schema": { "$ref": "#/entities/Artwork" },
+      "description": "Submitted and approved artwork listings with uploaded image data URI and optional WhatsApp link."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Customer-to-poster chat threads scoped to participants."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a customer-to-poster chat thread."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer order records accessible only to the buyer and Admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator access control list."
+    }
+  }
+}

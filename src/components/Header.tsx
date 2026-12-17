@@ -11,16 +11,15 @@ export type ActiveModal =
   | 'blog'
   | 'contacts'
   | 'coaches'
-  | 'social-instagram'
-  | 'social-pinterest'
-  | 'social-youtube'
+  | 'social-whatsapp'
   | { type: 'partner'; cardId: 'tzs' | 'oda' };
 
 interface HeaderProps {
   lang: Lang;
-  currentPage?: 'home' | 'shop';
+  currentPage?: 'home' | 'shop' | 'admin';
   onChangeLang: (lang: Lang) => void;
   onNavigateHome: (scrollTo?: 'about' | 'partners') => void;
+  onNavigateAdmin: () => void;
   onOpenModal: (modal: ActiveModal) => void;
 }
 
@@ -29,6 +28,7 @@ export function Header({
   currentPage = 'home',
   onChangeLang,
   onNavigateHome,
+  onNavigateAdmin,
   onOpenModal,
 }: HeaderProps) {
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -103,39 +103,16 @@ export function Header({
               ))}
             </div>
 
-            <div className="hidden sm:flex items-center gap-2.5">
+            <div className="flex items-center">
               <button
                 type="button"
-                onClick={() => onOpenModal('social-instagram')}
-                aria-label="ARTIVO Instagram"
-                className="w-7 h-7 rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                onClick={() => onOpenModal('social-whatsapp')}
+                aria-label="ARTIVO WhatsApp"
+                title="WhatsApp"
+                className="w-7 h-7 rounded-full bg-[#25D366] hover:bg-[#1BA952] text-white flex items-center justify-center transition-colors duration-200 cursor-pointer shadow-xs"
               >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenModal('social-pinterest')}
-                aria-label="ARTIVO Pinterest"
-                className="w-7 h-7 rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
-                  <path d="M12 3C7.03 3 3 6.84 3 11.57c0 3.45 2.04 6.42 4.97 7.66-.07-.65-.13-1.65.03-2.36.14-.64.94-3.98.94-3.98s-.24-.48-.24-1.19c0-1.12.65-1.95 1.46-1.95.69 0 1.02.52 1.02 1.14 0 .69-.44 1.73-.67 2.69-.19.8.4 1.46 1.2 1.46 1.44 0 2.55-1.52 2.55-3.71 0-1.94-1.39-3.3-3.38-3.3-2.3 0-3.65 1.73-3.65 3.51 0 .7.27 1.44.6 1.85.07.08.08.15.06.23-.06.25-.2.8-.22.91-.04.14-.12.17-.27.1-1.01-.47-1.64-1.95-1.64-3.14 0-2.55 1.86-4.9 5.35-4.9 2.81 0 4.99 2 4.99 4.68 0 2.79-1.76 5.04-4.2 5.04-.82 0-1.59-.43-1.85-.93l-.5 1.92c-.18.7-.67 1.58-.99 2.12.75.23 1.54.36 2.36.36 4.97 0 9-3.84 9-8.57C21 6.84 16.97 3 12 3z" />
-                </svg>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenModal('social-youtube')}
-                aria-label="ARTIVO YouTube"
-                className="w-7 h-7 rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
-                  <path d="M19.8 7.2a2.5 2.5 0 0 0-1.76-1.77C16.48 5 12 5 12 5s-4.48 0-6.04.43A2.5 2.5 0 0 0 4.2 7.2C3.78 8.77 3.78 12 3.78 12s0 3.23.42 4.8a2.5 2.5 0 0 0 1.76 1.77C7.52 19 12 19 12 19s4.48 0 6.04-.43a2.5 2.5 0 0 0 1.76-1.77c.42-1.57.42-4.8.42-4.8s0-3.23-.42-4.8ZM10.2 15V9l5.2 3-5.2 3Z" />
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.93.55 3.79 1.59 5.4L2.5 21.5l4.23-1.08A10.02 10.02 0 0 0 12.04 22C17.56 22 22 17.52 22 12S17.56 2 12.04 2Zm5.84 14.2c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.63-1.23-3.11 0-1.48.78-2.2 1.05-2.5.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.07.13.07.73-.18 1.43Z" />
                 </svg>
               </button>
             </div>
@@ -239,6 +216,15 @@ export function Header({
           >
             {t.nav.contacts}
           </button>
+          <button
+            type="button"
+            onClick={onNavigateAdmin}
+            className={`hover:text-[#C46A54] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              currentPage === 'admin' ? 'text-[#C46A54] underline decoration-[#D9826C] decoration-2 underline-offset-4' : ''
+            }`}
+          >
+            {t.nav.admin}
+          </button>
         </nav>
 
         {/* Mobile Drawer Menu */}
@@ -297,6 +283,16 @@ export function Header({
               className="text-left py-2 px-2 hover:bg-[#FFEFE0] rounded-lg cursor-pointer"
             >
               {t.nav.contacts}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onNavigateAdmin();
+              }}
+              className="text-left py-2 px-2 hover:bg-[#FFEFE0] rounded-lg cursor-pointer"
+            >
+              {t.nav.admin}
             </button>
             <a
               href={`mailto:${t.email}`}

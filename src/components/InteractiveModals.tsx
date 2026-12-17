@@ -494,32 +494,30 @@ export function InteractiveModals({
           </div>
         )}
 
-        {/* SOCIAL CHANNEL PREVIEW */}
-        {(activeModal === 'social-instagram' ||
-          activeModal === 'social-pinterest' ||
-          activeModal === 'social-youtube') && (
+        {/* WHATSAPP PREVIEW */}
+        {activeModal === 'social-whatsapp' && (
           <div>
             <h3 className="font-serif font-bold text-[26px] leading-tight">
-              {activeModal === 'social-instagram' && m.socialCopy.instagramTitle}
-              {activeModal === 'social-pinterest' && m.socialCopy.pinterestTitle}
-              {activeModal === 'social-youtube' && m.socialCopy.youtubeTitle}
+              {m.socialCopy.whatsappTitle}
             </h3>
             <ScribbleDivider color="#D9826C" className="w-[150px] h-[20px] mt-1.5 mb-5" />
 
             <p className="text-[14.5px] leading-relaxed text-[#5C5551] mb-5">
-              {activeModal === 'social-instagram' && m.socialCopy.instagramDesc}
-              {activeModal === 'social-pinterest' && m.socialCopy.pinterestDesc}
-              {activeModal === 'social-youtube' && m.socialCopy.youtubeDesc}
+              {m.socialCopy.whatsappDesc}
             </p>
 
             <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onSwitchModal('video')}
-                className="rounded-full bg-[#D9826C] hover:bg-[#C46A54] text-white text-[13.5px] font-medium px-7 py-2.5 transition-colors cursor-pointer"
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent('Hello ARTIVO')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1BA952] text-white text-[13.5px] font-medium px-7 py-2.5 transition-colors"
               >
-                {m.socialCopy.watchBtn}
-              </button>
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.93.55 3.79 1.59 5.4L2.5 21.5l4.23-1.08A10.02 10.02 0 0 0 12.04 22C17.56 22 22 17.52 22 12S17.56 2 12.04 2Zm5.84 14.2c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.63-1.23-3.11 0-1.48.78-2.2 1.05-2.5.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.07.13.07.73-.18 1.43Z" />
+                </svg>
+                <span>{m.socialCopy.whatsappBtn}</span>
+              </a>
               <button
                 type="button"
                 onClick={() => onSwitchModal('courses')}

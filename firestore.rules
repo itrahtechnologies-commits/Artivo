@@ -1,0 +1,291 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'itrahtechnologies@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidImageString(val) {
+      return val is string
+        && val.size() >= 5
+        && val.size() <= 350000
+        && val.matches('^(/assets/images/[a-zA-Z0-9._\\-]+|https://.+|data:image/(jpeg|jpg|png|webp);base64,.+)$');
+    }
+
+    function isValidWhatsappUrl(val) {
+      return val is string
+        && val.size() <= 80
+        && (val == '' || val.matches('^https://wa\\.me/[0-9]{7,15}$'));
+    }
+
+    function isValidArtwork(data) {
+      return data.keys().hasAll([
+        'title', 'artist', 'category', 'priceUsd', 'compareAtUsd',
+        'imageUrl', 'whatsappUrl', 'description', 'status', 'ownerId', 'ownerName',
+        'reviewNote', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'title', 'artist', 'category', 'priceUsd', 'compareAtUsd',
+        'imageUrl', 'whatsappUrl', 'description', 'status', 'ownerId', 'ownerName',
+        'reviewNote', 'createdAt', 'updatedAt'
+      ])
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+      && data.artist is string && data.artist.size() >= 2 && data.artist.size() <= 100
+      && data.category in ['Homemade', 'Watercolour', 'Abstract']
+      && (data.priceUsd is int || data.priceUsd is float) && data.priceUsd > 0 && data.priceUsd <= 1000000
+      && (data.compareAtUsd is int || data.compareAtUsd is float) && data.compareAtUsd >= data.priceUsd && data.compareAtUsd <= 1000000
+      && isValidImageString(data.imageUrl)
+      && isValidWhatsappUrl(data.whatsappUrl)
+      && data.description is string && data.description.size() >= 5 && data.description.size() <= 1000
+      && data.status in ['pending', 'approved', 'rejected']
+      && isValidId(data.ownerId)
+      && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 100
+      && data.reviewNote is string && data.reviewNote.size() <= 300
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidChatThread(data) {
+      return data.keys().hasAll([
+        'artworkId', 'artworkTitle', 'artworkImageUrl',
+        'artistId', 'artistName', 'artistWhatsappUrl',
+        'buyerId', 'buyerName', 'lastMessage', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'artworkId', 'artworkTitle', 'artworkImageUrl',
+        'artistId', 'artistName', 'artistWhatsappUrl',
+        'buyerId', 'buyerName', 'lastMessage', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.artworkId)
+      && data.artworkTitle is string && data.artworkTitle.size() >= 1 && data.artworkTitle.size() <= 120
+      && isValidImageString(data.artworkImageUrl)
+      && isValidId(data.artistId)
+      && data.artistName is string && data.artistName.size() >= 1 && data.artistName.size() <= 100
+      && isValidWhatsappUrl(data.artistWhatsappUrl)
+      && isValidId(data.buyerId)
+      && data.buyerName is string && data.buyerName.size() >= 1 && data.buyerName.size() <= 100
+      && data.lastMessage is string && data.lastMessage.size() <= 1000
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data) {
+      return data.keys().hasAll(['senderId', 'senderName', 'senderRole', 'text', 'createdAt'])
+      && data.keys().hasOnly(['senderId', 'senderName', 'senderRole', 'text', 'createdAt'])
+      && isValidId(data.senderId)
+      && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 100
+      && data.senderRole in ['buyer', 'artist']
+      && data.text is string && data.text.size() >= 1 && data.text.size() <= 1000
+      && data.createdAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderCode', 'buyerId', 'customerName', 'customerEmail',
+        'deliveryAddress', 'currency', 'totalText', 'itemsSummary',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'orderCode', 'buyerId', 'customerName', 'customerEmail',
+        'deliveryAddress', 'currency', 'totalText', 'itemsSummary',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.orderCode is string && data.orderCode.size() >= 4 && data.orderCode.size() <= 32
+      && isValidId(data.buyerId)
+      && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120
+      && data.customerEmail is string && data.customerEmail.size() >= 5 && data.customerEmail.size() <= 160
+      && data.deliveryAddress is string && data.deliveryAddress.size() >= 2 && data.deliveryAddress.size() <= 250
+      && data.currency in ['USD', 'TZS', 'KES']
+      && data.totalText is string && data.totalText.size() >= 2 && data.totalText.size() <= 64
+      && data.itemsSummary is string && data.itemsSummary.size() >= 2 && data.itemsSummary.size() <= 500
+      && data.status in ['pending', 'confirmed', 'shipped']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // --- Admin Directory (Read-only from client) ---
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    // --- Artworks Collection ---
+    match /artworks/{artworkId} {
+      allow get: if isValidId(artworkId) && (
+        existing().status == 'approved' ||
+        isAdmin() ||
+        (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+
+      allow list: if (
+        resource.data.status == 'approved' ||
+        isAdmin() ||
+        (isSignedIn() && resource.data.ownerId == request.auth.uid)
+      );
+
+      allow create: if isVerifiedUser()
+        && isValidId(artworkId)
+        && isValidArtwork(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().reviewNote == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(artworkId)
+        && isValidArtwork(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewNote', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(artworkId)
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid && existing().status == 'pending')
+        );
+    }
+
+    // --- Customer-to-Poster Chat Threads ---
+    match /chats/{chatId} {
+      allow get: if isValidId(chatId) && isSignedIn() && (
+        existing().buyerId == request.auth.uid ||
+        existing().artistId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow list: if isSignedIn() && (
+        resource.data.buyerId == request.auth.uid ||
+        resource.data.artistId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isVerifiedUser()
+        && isValidId(chatId)
+        && isValidChatThread(incoming())
+        && incoming().buyerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().artworkId in ['conceptual-art', 'contemporary-art', 'geometric-art']) ||
+          (
+            exists(/databases/$(database)/documents/artworks/$(incoming().artworkId)) &&
+            get(/databases/$(database)/documents/artworks/$(incoming().artworkId)).data.status == 'approved' &&
+            get(/databases/$(database)/documents/artworks/$(incoming().artworkId)).data.ownerId == incoming().artistId
+          )
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(chatId)
+        && isValidChatThread(incoming())
+        && (
+          existing().buyerId == request.auth.uid ||
+          existing().artistId == request.auth.uid ||
+          isAdmin()
+        )
+        && incoming().artworkId == existing().artworkId
+        && incoming().artistId == existing().artistId
+        && incoming().buyerId == existing().buyerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['lastMessage', 'updatedAt']);
+
+      allow delete: if false;
+
+      // Subcollection: Messages inside chat thread (Master Gate via parent get())
+      match /messages/{messageId} {
+        allow get: if isValidId(chatId) && isValidId(messageId) && isSignedIn() && (
+          get(/databases/$(database)/documents/chats/$(chatId)).data.buyerId == request.auth.uid ||
+          get(/databases/$(database)/documents/chats/$(chatId)).data.artistId == request.auth.uid ||
+          isAdmin()
+        );
+
+        allow list: if isValidId(chatId) && isSignedIn() && (
+          get(/databases/$(database)/documents/chats/$(chatId)).data.buyerId == request.auth.uid ||
+          get(/databases/$(database)/documents/chats/$(chatId)).data.artistId == request.auth.uid ||
+          isAdmin()
+        );
+
+        allow create: if isVerifiedUser()
+          && isValidId(chatId)
+          && isValidId(messageId)
+          && isValidChatMessage(incoming())
+          && incoming().senderId == request.auth.uid
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/chats/$(chatId))
+          && (
+            (incoming().senderRole == 'buyer' && get(/databases/$(database)/documents/chats/$(chatId)).data.buyerId == request.auth.uid) ||
+            (incoming().senderRole == 'artist' && get(/databases/$(database)/documents/chats/$(chatId)).data.artistId == request.auth.uid)
+          );
+
+        allow update, delete: if false;
+      }
+    }
+
+    // --- Orders Collection (PII isolated to owner & Admin) ---
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (
+        existing().buyerId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow list: if isSignedIn() && (
+        resource.data.buyerId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().buyerId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isAdmin()
+        && isValidOrder(incoming())
+        && incoming().buyerId == existing().buyerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+  }
+}
