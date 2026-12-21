@@ -11,8 +11,6 @@ export const TRANSLATIONS = {
       aboutFilm: 'Platform Preview',
       features: 'Features',
       marketplace: 'Marketplace',
-      users: 'Target Users',
-      security: 'Plan & Security',
       contacts: 'Contacts',
       admin: 'Admin',
     },
@@ -238,43 +236,6 @@ export const TRANSLATIONS = {
       errName: 'Please enter your full name.',
       errEmail: 'Please enter a valid email address.',
       errMsg: 'Please enter a message.',
-      usersTitle: 'ARTIVO Target Users',
-      usersList: [
-        {
-          name: 'Administrator (Admin)',
-          role: 'Platform Governance',
-          summary:
-            'Manages all user accounts, approves new artwork listings, oversees all marketplace orders, and maintains platform quality.',
-        },
-        {
-          name: 'Artist',
-          role: 'Creator & Seller',
-          summary:
-            'Registers an account, uploads photo and video previews of artworks, manages their portfolio profile, fulfills orders, and chats with buyers.',
-        },
-        {
-          name: 'Customer',
-          role: 'Art Collector & Buyer',
-          summary:
-            'Browses artworks with search and price filters, places orders in TZS, KES, or USD, tracks delivery progress, and communicates directly with artists.',
-        },
-      ],
-      roadmapTitle: 'Implementation Plan & Security',
-      phases: [
-        { phase: 'Phase 1 · Weeks 1–2', title: 'Requirements analysis, database schema design, and UI/UX architecture' },
-        { phase: 'Phase 2 · Weeks 3–4', title: 'User registration, authentication sessions, and core account views' },
-        { phase: 'Phase 3 · Weeks 5–6', title: 'Artwork uploads, search/filtering, and order management workflows' },
-        { phase: 'Phase 4 · Week 7', title: 'Direct messaging chat, real-time order tracking, and platform policies' },
-        { phase: 'Phase 5 · Weeks 8–9', title: 'End-to-end testing, security hardening, and public launch' },
-      ],
-      securityHeading: 'Security Standards',
-      securityItems: [
-        'Prepared Statements to prevent SQL Injection across all database queries.',
-        'Output Escaping on all dynamic titles and descriptions to stop XSS attacks.',
-        'Strict file upload validation for allowed formats and maximum file sizes.',
-        'Secure password hashing rather than plain-text credential storage.',
-        'HTTPS encryption in production to protect user sessions and order data.',
-      ],
       objectivesTitle: 'Five Core Objectives of ARTIVO',
       objectives: [
         { title: '1. Build a Digital Marketplace', detail: 'Enable artists to upload and showcase original works effortlessly.' },
@@ -314,8 +275,6 @@ export const TRANSLATIONS = {
       aboutFilm: 'Muhtasari wa Mfumo',
       features: 'Vipengele',
       marketplace: 'Soko la Sanaa',
-      users: 'Watumiaji',
-      security: 'Mpango & Usalama',
       contacts: 'Mawasiliano',
       admin: 'Admin',
     },
@@ -541,43 +500,6 @@ export const TRANSLATIONS = {
       errName: 'Tafadhali weka jina lako kamili.',
       errEmail: 'Tafadhali weka barua pepe sahihi.',
       errMsg: 'Tafadhali andika ujumbe wako.',
-      usersTitle: 'Watumiaji Lengwa wa ARTIVO',
-      usersList: [
-        {
-          name: 'Msimamizi (Admin)',
-          role: 'Usimamizi Mkuu',
-          summary:
-            'Kusimamia watumiaji wote, kuidhinisha kazi za sanaa kabla hazijaingia sokoni, kufuatilia oda zote, na kudhibiti mfumo mzima.',
-        },
-        {
-          name: 'Msanii (Artist)',
-          role: 'Muuzaji wa Kazi za Sanaa',
-          summary:
-            'Kujisajili, kupakia kazi za sanaa (picha na video), kusimamia wasifu wake, kuona oda mpya, na kuzungumza moja kwa moja na wateja.',
-        },
-        {
-          name: 'Mteja (Customer)',
-          role: 'Mnunuzi wa Sanaa',
-          summary:
-            'Kutafuta kazi za sanaa kwa search na filter, kuweka oda kwa sarafu ya mahali husika, kufuatilia hali ya oda, na kuwasiliana na msanii.',
-        },
-      ],
-      roadmapTitle: 'Mpango wa Utekelezaji & Usalama',
-      phases: [
-        { phase: 'Awamu ya 1 · Wiki 1–2', title: 'Uchambuzi wa mahitaji, muundo wa hifadhidata, na UI/UX design' },
-        { phase: 'Awamu ya 2 · Wiki 3–4', title: 'Uundaji wa mfumo wa usajili, kuingia mfumoni, na akaunti za msingi' },
-        { phase: 'Awamu ya 3 · Wiki 5–6', title: 'Uundaji wa mfumo wa kupakia kazi, utafutaji, na usimamizi wa oda' },
-        { phase: 'Awamu ya 4 · Wiki 7', title: 'Uundaji wa chati ya moja kwa moja, ufuatiliaji wa oda, na sera za mfumo' },
-        { phase: 'Awamu ya 5 · Wiki 8–9', title: 'Majaribio (testing), uimarishaji wa usalama, na uzinduzi rasmi' },
-      ],
-      securityHeading: 'Mapendekezo ya Usalama',
-      securityItems: [
-        'Matumizi ya Prepared Statements kuzuia mashambulizi ya SQL Injection.',
-        'Output Escaping kulinda taarifa zote zinazoonyeshwa dhidi ya XSS.',
-        'Uthibitishaji wa faili (File Upload Validation) kwa aina na ukubwa sahihi.',
-        'Uhifadhi salama wa nywila kwa njia ya hashing (password_hash).',
-        'Matumizi ya HTTPS katika mazingira ya uzalishaji kulinda taarifa za watumiaji.',
-      ],
       objectivesTitle: 'Malengo Matano ya ARTIVO',
       objectives: [
         { title: '1. Kuunda soko la kidijitali', detail: 'Kuwezesha wasanii kupakia na kuonyesha kazi zao kwa urahisi.' },
@@ -617,8 +539,6 @@ export const TRANSLATIONS = {
       aboutFilm: 'Anteprima Piattaforma',
       features: 'Funzioni',
       marketplace: 'Galleria',
-      users: 'Utenti',
-      security: 'Piano & Sicurezza',
       contacts: 'Contatti',
       admin: 'Admin',
     },
@@ -841,40 +761,6 @@ export const TRANSLATIONS = {
       errName: 'Inserisci il tuo nome completo.',
       errEmail: 'Inserisci un indirizzo email valido.',
       errMsg: 'Inserisci un messaggio.',
-      usersTitle: 'Utenti Principali di ARTIVO',
-      usersList: [
-        {
-          name: 'Amministratore (Admin)',
-          role: 'Gestione Piattaforma',
-          summary: 'Gestisce gli account utente, approva le nuove opere, supervisiona tutti gli ordini e mantiene la qualità del sito.',
-        },
-        {
-          name: 'Artista',
-          role: 'Creatore & Venditore',
-          summary: 'Registra un profilo, carica anteprime foto e video delle opere, gestisce il portfolio, evade gli ordini e chatta con gli acquirenti.',
-        },
-        {
-          name: 'Cliente',
-          role: 'Collezionista & Acquirente',
-          summary: 'Esplora le opere con filtri di ricerca e prezzo, ordina in TZS, KES o USD e comunica direttamente con gli artisti.',
-        },
-      ],
-      roadmapTitle: 'Piano di Sviluppo & Sicurezza',
-      phases: [
-        { phase: 'Fase 1 · Settimane 1–2', title: 'Analisi dei requisiti, schema del database e architettura UI/UX' },
-        { phase: 'Fase 2 · Settimane 3–4', title: 'Registrazione utenti, autenticazione e viste account principali' },
-        { phase: 'Fase 3 · Settimane 5–6', title: 'Caricamento opere, ricerca/filtri e flussi di gestione ordini' },
-        { phase: 'Fase 4 · Settimana 7', title: 'Chat diretta, tracciamento ordini in tempo reale e policy della piattaforma' },
-        { phase: 'Fase 5 · Settimane 8–9', title: 'Test completi, sicurezza avanzata e lancio pubblico' },
-      ],
-      securityHeading: 'Standard di Sicurezza',
-      securityItems: [
-        'Prepared Statements per prevenire attacchi SQL Injection su tutte le query.',
-        'Output Escaping su titoli e descrizioni per bloccare vulnerabilità XSS.',
-        'Validazione rigorosa dei file caricati per formato e dimensione.',
-        'Hashing sicuro delle password anziché archiviazione in chiaro.',
-        'Crittografia HTTPS in produzione per proteggere sessioni e ordini.',
-      ],
       objectivesTitle: 'Cinque Obiettivi Principali di ARTIVO',
       objectives: [
         { title: '1. Creare una Galleria Digitale', detail: 'Permettere agli artisti di pubblicare ed esporre opere originali.' },
@@ -914,8 +800,6 @@ export const TRANSLATIONS = {
       aboutFilm: 'Aperçu Plateforme',
       features: 'Fonctions',
       marketplace: 'Boutique',
-      users: 'Utilisateurs',
-      security: 'Plan & Sécurité',
       contacts: 'Contact',
       admin: 'Admin',
     },
@@ -1138,40 +1022,6 @@ export const TRANSLATIONS = {
       errName: 'Veuillez saisir votre nom complet.',
       errEmail: 'Veuillez saisir une adresse e-mail valide.',
       errMsg: 'Veuillez saisir un message.',
-      usersTitle: 'Utilisateurs Cibles d’ARTIVO',
-      usersList: [
-        {
-          name: 'Administrateur (Admin)',
-          role: 'Gestion de la Plateforme',
-          summary: 'Gère les comptes utilisateurs, valide les nouvelles œuvres, supervise les commandes et assure la qualité.',
-        },
-        {
-          name: 'Artiste',
-          role: 'Créateur & Vendeur',
-          summary: 'Crée son profil, publie photos et vidéos de ses œuvres, gère son portfolio et discute avec les acheteurs.',
-        },
-        {
-          name: 'Client',
-          role: 'Collectionneur & Acheteur',
-          summary: 'Parcourt les œuvres par recherche et filtres, commande en TZS, KES ou USD et suit sa livraison.',
-        },
-      ],
-      roadmapTitle: 'Plan de Déploiement & Sécurité',
-      phases: [
-        { phase: 'Phase 1 · Semaines 1–2', title: 'Analyse des besoins, schéma de base de données et design UI/UX' },
-        { phase: 'Phase 2 · Semaines 3–4', title: 'Inscription des utilisateurs, sessions et vues de comptes principales' },
-        { phase: 'Phase 3 · Semaines 5–6', title: 'Publication d’œuvres, recherche/filtres et gestion des commandes' },
-        { phase: 'Phase 4 · Semaine 7', title: 'Messagerie directe, suivi en temps réel et politiques de la plateforme' },
-        { phase: 'Phase 5 · Semaines 8–9', title: 'Tests complets, renforcement de la sécurité et lancement public' },
-      ],
-      securityHeading: 'Standards de Sécurité',
-      securityItems: [
-        'Requêtes préparées (Prepared Statements) pour prévenir toute injection SQL.',
-        'Échappement des sorties pour bloquer les failles XSS sur tous les contenus.',
-        'Validation stricte des fichiers importés (format et taille maximale).',
-        'Hachage sécurisé des mots de passe plutôt qu’un stockage en clair.',
-        'Chiffrement HTTPS en production pour protéger sessions et commandes.',
-      ],
       objectivesTitle: 'Cinq Objectifs Clés d’ARTIVO',
       objectives: [
         { title: '1. Bâtir une Galerie Numérique', detail: 'Permettre aux artistes de publier et d’exposer leurs créations.' },

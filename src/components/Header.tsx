@@ -7,8 +7,6 @@ export type ActiveModal =
   | null
   | 'video'
   | 'courses'
-  | 'testimonials'
-  | 'blog'
   | 'contacts'
   | 'coaches'
   | 'social-whatsapp'
@@ -183,20 +181,6 @@ export function Header({
           </button>
           <button
             type="button"
-            onClick={() => onOpenModal('testimonials')}
-            className="hover:text-[#C46A54] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {t.nav.users}
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpenModal('blog')}
-            className="hover:text-[#C46A54] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {t.nav.security}
-          </button>
-          <button
-            type="button"
             onClick={() => onOpenModal('contacts')}
             className="hover:text-[#C46A54] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
@@ -239,26 +223,6 @@ export function Header({
               className="text-left py-2 px-2 hover:bg-[#FFEFE0] rounded-lg cursor-pointer"
             >
               {t.nav.marketplace}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenModal('testimonials');
-              }}
-              className="text-left py-2 px-2 hover:bg-[#FFEFE0] rounded-lg cursor-pointer"
-            >
-              {t.nav.users}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenModal('blog');
-              }}
-              className="text-left py-2 px-2 hover:bg-[#FFEFE0] rounded-lg cursor-pointer"
-            >
-              {t.nav.security}
             </button>
             <button
               type="button"

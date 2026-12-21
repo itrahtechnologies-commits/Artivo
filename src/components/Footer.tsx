@@ -68,24 +68,6 @@ export function Footer({ lang, onNavigateHome, onNavigateAdmin, onOpenModal }: F
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenModal('testimonials')}
-                  className="hover:text-[#36312E] transition-colors cursor-pointer"
-                >
-                  {t.nav.users}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('blog')}
-                  className="hover:text-[#36312E] transition-colors cursor-pointer"
-                >
-                  {t.nav.security}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={() => onOpenModal('contacts')}
                   className="hover:text-[#36312E] transition-colors cursor-pointer"
                 >

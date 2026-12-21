@@ -295,67 +295,6 @@ export function InteractiveModals({
           </div>
         )}
 
-        {/* TARGET USERS MODAL */}
-        {activeModal === 'testimonials' && (
-          <div>
-            <h3 className="font-serif font-bold text-[28px] leading-tight">
-              {m.usersTitle}
-            </h3>
-            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-6" />
-
-            <div className="space-y-4">
-              {m.usersList.map((item) => (
-                <div
-                  key={item.name}
-                  className="p-5 rounded-xl bg-[#FFE8D4]/70 border border-[#E8CBB4]"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="font-serif font-bold text-[18px] text-[#36312E]">
-                      {item.name}
-                    </h4>
-                    <span className="text-[12px] text-[#B26418] font-medium">
-                      {item.role}
-                    </span>
-                  </div>
-                  <p className="text-[14px] leading-relaxed text-[#5C5551] mt-2">
-                    {item.summary}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* IMPLEMENTATION PLAN & SECURITY MODAL */}
-        {activeModal === 'blog' && (
-          <div>
-            <h3 className="font-serif font-bold text-[28px] leading-tight">
-              {m.roadmapTitle}
-            </h3>
-            <ScribbleDivider color="#D9826C" className="w-[160px] h-[20px] mt-1.5 mb-5" />
-
-            <div className="divide-y divide-[#E8D4C2] mb-6">
-              {m.phases.map((item) => (
-                <div key={item.phase} className="py-3 first:pt-0">
-                  <p className="text-[12px] text-[#B26418] font-semibold">{item.phase}</p>
-                  <p className="text-[14px] text-[#36312E] mt-0.5">{item.title}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#FFE8D4]/75 border border-[#E8CBB4]">
-              <h4 className="font-serif font-bold text-[17px] text-[#36312E] mb-2">
-                {m.securityHeading}
-              </h4>
-              <ul className="space-y-1.5 text-[13px] text-[#5C5551] list-disc pl-5">
-                {m.securityItems.map((sec) => (
-                  <li key={sec}>{sec}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        )}
-
         {/* PROJECT OBJECTIVES MODAL */}
         {activeModal === 'coaches' && (
           <div>
